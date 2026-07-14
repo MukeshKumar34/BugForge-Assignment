@@ -21,12 +21,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [notificationCount, setNotificationCount] = useState(0);
   useEffect(() => {
     const pollNotifications = () => {
-      void api<Array<{ readAt?: string }>>('/notifications').then((notifications) =>
-        setNotificationCount(notifications.filter((notification) => !notification.readAt).length),
-      );
+      api<Array<{ readAt?: string }>>('/notifications')
+        .then((notifications) =>
+          setNotificationCount(notifications.filter((notification) => !notification.readAt).length),
+        )
+        .catch(() => {});
     };
     pollNotifications();
-    setInterval(pollNotifications, 5000);
+    const interval = setInterval(pollNotifications, 5000);
+    return () => clearInterval(interval);
   }, []);
   return (
     <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">

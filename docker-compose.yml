@@ -7,6 +7,8 @@ services:
   api:
     build: ./apps/api
     env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/bugforge
     depends_on:
       - mongo
   web:

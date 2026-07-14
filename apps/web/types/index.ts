@@ -13,10 +13,13 @@ export interface Project {
   key: string;
   description: string;
   updatedAt: string;
+  owner?: User;
+  members?: User[];
 }
 export interface Task {
   _id: string;
   title: string;
+  description?: string;
   status: TaskStatus;
   priority: Priority;
   dueDate?: string;
